@@ -4,7 +4,7 @@ window.STEPUP_FOUNDER_LP_CONFIG = {
     pageId: "entrepreneur_masterclass_founder",
     audience: "founder",
     funnelStage: "p1_registration",
-    buildVersion: "2026-07-14.5"
+    buildVersion: "2026-07-14.6"
   },
   session: {
     startsAt: "2026-08-05T19:00:00-05:00",

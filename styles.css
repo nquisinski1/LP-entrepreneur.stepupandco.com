@@ -221,7 +221,7 @@ footer a:focus-visible {
 
 .hero {
   position: relative;
-  min-height: 820px;
+  min-height: 900px;
   overflow: hidden;
   background: var(--navy);
   color: var(--white);
@@ -234,8 +234,9 @@ footer a:focus-visible {
 }
 
 .hero-image {
-  left: 47%;
-  opacity: 0.42;
+  left: 54%;
+  opacity: 0.14;
+  filter: grayscale(35%) saturate(70%);
 }
 
 .hero-image img {
@@ -247,8 +248,9 @@ footer a:focus-visible {
 
 .hero-overlay {
   background:
-    linear-gradient(90deg, var(--navy) 0%, rgba(7, 19, 33, 0.98) 43%, rgba(7, 19, 33, 0.72) 72%, rgba(7, 19, 33, 0.46) 100%),
-    linear-gradient(0deg, rgba(3, 9, 20, 0.42), transparent 55%);
+    radial-gradient(circle at 82% 42%, rgba(96, 168, 218, 0.16), transparent 28%),
+    linear-gradient(90deg, var(--navy) 0%, rgba(7, 19, 33, 0.98) 47%, rgba(7, 19, 33, 0.84) 74%, rgba(7, 19, 33, 0.72) 100%),
+    linear-gradient(0deg, rgba(3, 9, 20, 0.5), transparent 55%);
 }
 
 .hero-inner {
@@ -256,16 +258,18 @@ footer a:focus-visible {
   z-index: 2;
   display: grid;
   width: min(calc(100% - 48px), var(--content));
-  min-height: 820px;
+  min-height: 900px;
   margin-inline: auto;
-  padding: 152px 0 72px;
-  grid-template-columns: minmax(0, 1.08fr) minmax(390px, 0.82fr);
-  align-items: center;
-  gap: clamp(42px, 6vw, 82px);
+  padding: 146px 0 66px;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 400px);
+  align-items: start;
+  gap: clamp(44px, 5vw, 72px);
 }
 
 .hero-content {
   min-width: 0;
+  max-width: 740px;
+  padding-top: 0;
 }
 
 .event-chip {
@@ -344,20 +348,54 @@ footer a:focus-visible {
   text-transform: uppercase;
 }
 
+.hero-video-column {
+  position: relative;
+  display: grid;
+  width: 100%;
+  align-self: start;
+  justify-items: end;
+  padding: 0 18px 28px 0;
+  isolation: isolate;
+}
+
+.hero-video-column::before {
+  position: absolute;
+  z-index: -1;
+  inset: 38px -4px 0 48px;
+  border: 1px solid rgba(96, 168, 218, 0.24);
+  border-radius: 32px;
+  background: linear-gradient(145deg, rgba(96, 168, 218, 0.1), rgba(3, 9, 20, 0.18));
+  content: "";
+}
+
+.hero-video-column::after {
+  position: absolute;
+  z-index: -2;
+  top: 22%;
+  right: 4%;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(96, 168, 218, 0.16);
+  content: "";
+  filter: blur(52px);
+}
+
 .hero-video-card {
-  width: min(100%, 340px);
+  width: min(100%, 360px);
   min-width: 0;
   justify-self: end;
-  padding: 14px;
+  padding: 10px;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(3, 9, 20, 0.76);
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  background: linear-gradient(155deg, rgba(20, 37, 58, 0.96), rgba(3, 9, 20, 0.96));
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(16px);
 }
 
 .hero-video-kicker {
   margin: 0;
-  padding: 2px 2px 12px;
+  padding: 7px 8px 12px;
   color: var(--gold);
   font-size: 0.63rem;
   font-weight: 700;
@@ -370,6 +408,7 @@ footer a:focus-visible {
   width: 100%;
   aspect-ratio: 9 / 16;
   overflow: hidden;
+  border-radius: 16px;
   background: #000;
 }
 
@@ -471,7 +510,7 @@ footer a:focus-visible {
 .hero-video-note,
 .hero-video-message {
   margin: 0;
-  padding: 11px 2px 0;
+  padding: 11px 8px 3px;
   color: rgba(255, 255, 255, 0.52);
   font-size: 0.63rem;
   line-height: 1.45;
@@ -1174,12 +1213,16 @@ footer a {
   }
 
   .hero-inner {
-    grid-template-columns: minmax(0, 1fr) minmax(340px, 0.72fr);
-    gap: 38px;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 360px);
+    gap: 34px;
   }
 
   .hero-image {
-    left: 42%;
+    left: 52%;
+  }
+
+  .hero-video-column {
+    padding-right: 0;
   }
 
   .registration {
@@ -1224,25 +1267,25 @@ footer a {
   }
 
   .hero-image {
-    inset: 0;
-    left: 28%;
-  }
-
-  .hero-image img {
-    object-position: 42% 30%;
+    display: none;
   }
 
   .hero-overlay {
     background:
-      linear-gradient(90deg, var(--navy) 0%, rgba(7, 19, 33, 0.86) 60%, rgba(7, 19, 33, 0.28) 100%),
-      linear-gradient(0deg, var(--navy) 0%, rgba(7, 19, 33, 0.2) 60%);
+      radial-gradient(circle at 50% 72%, rgba(96, 168, 218, 0.12), transparent 28%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
   }
 
   .hero-inner {
     min-height: auto;
-    padding: 150px 0 72px;
+    padding: 150px 0 78px;
     grid-template-columns: 1fr;
-    gap: 42px;
+    gap: 48px;
+  }
+
+  .hero-content {
+    max-width: 680px;
+    padding-top: 0;
   }
 
   .hero h1,
@@ -1251,8 +1294,19 @@ footer a {
     width: min(680px, 88vw);
   }
 
+  .hero-video-column {
+    width: min(390px, 100%);
+    justify-self: center;
+    justify-items: center;
+    padding: 0 18px 26px 0;
+  }
+
+  .hero-video-column::before {
+    inset: 34px 0 0 42px;
+  }
+
   .hero-video-card {
-    width: min(340px, 100%);
+    width: min(350px, 100%);
     justify-self: center;
   }
 
@@ -1350,25 +1404,17 @@ footer a {
     min-height: auto;
   }
 
-  .hero-image {
-    left: 0;
-    height: 58%;
-  }
-
-  .hero-image img {
-    object-position: 50% 25%;
-  }
-
   .hero-overlay {
     background:
-      linear-gradient(0deg, var(--navy) 39%, rgba(7, 19, 33, 0.72) 68%, rgba(7, 19, 33, 0.16) 100%),
-      linear-gradient(90deg, rgba(7, 19, 33, 0.32), rgba(7, 19, 33, 0.04));
+      radial-gradient(circle at 50% 78%, rgba(96, 168, 218, 0.1), transparent 24%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
   }
 
   .hero-inner {
     width: calc(100% - 32px);
     min-height: auto;
-    padding: 126px 0 42px;
+    padding: 126px 0 58px;
+    gap: 38px;
   }
 
   .event-chip {
@@ -1420,13 +1466,29 @@ footer a {
     text-align: center;
   }
 
+  .hero-video-column {
+    width: min(340px, 100%);
+    padding: 0 14px 22px 0;
+  }
+
+  .hero-video-column::before {
+    inset: 28px 0 0 30px;
+    border-radius: 26px;
+  }
+
+  .hero-video-column::after {
+    width: 160px;
+    height: 160px;
+  }
+
   .hero-video-card {
-    width: min(320px, 100%);
-    padding: 10px;
+    width: min(310px, 100%);
+    border-radius: 20px;
+    padding: 8px;
   }
 
   .hero-video-kicker {
-    padding: 2px 2px 9px;
+    padding: 6px 7px 10px;
     font-size: 0.58rem;
   }
 

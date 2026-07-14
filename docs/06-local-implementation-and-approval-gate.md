@@ -8,7 +8,7 @@ A primeira versão funcional da landing page do empresário fundador foi constru
 
 Em 14 de julho de 2026, a copy recebeu uma segunda versão local baseada na análise dos materiais Paladar. O refinamento está documentado em `docs/08-copy-refinement-applied-for-approval.md` e continua sujeito à aprovação de Nina.
 
-Na revisão seguinte, o hero passou a exibir uma área dedicada ao vídeo oficial usado na landing canônica da mesma campanha (`Jw2DXKsDuGc`). O vídeo aparece no primeiro viewport em formato vertical `9:16` de Reels, usa a fotografia de Harold no palco como poster e só solicita o player do YouTube após o clique. A reutilização é uma decisão de implementação baseada na origem canônica; Nina ainda deve aprovar sua adequação específica ao empresário fundador.
+Na revisão seguinte, o hero passou a exibir uma coluna editorial dedicada ao vídeo oficial usado na landing canônica da mesma campanha (`Jw2DXKsDuGc`). O vídeo aparece no primeiro viewport em formato vertical `9:16`, alinhado ao topo do conteúdo, usa a fotografia de Harold no palco como poster e só solicita o player do YouTube após o clique. A fotografia de fundo foi reduzida a uma textura discreta para não competir com o Reel. A reutilização é uma decisão de implementação baseada na origem canônica; Nina ainda deve aprovar sua adequação específica ao empresário fundador.
 
 Estado correto:
 
@@ -25,7 +25,7 @@ O snapshot atual foi publicado tecnicamente no GitHub. Os bloqueios P0 continuam
 A referência Cardone foi transferida como estrutura, não como cópia:
 
 1. hero escuro com apresentador real;
-2. copy e CTA à esquerda e vídeo de convite à direita no desktop;
+2. copy e CTA à esquerda e Reel em coluna editorial própria à direita no desktop;
 3. data, hora e acesso visíveis imediatamente;
 4. promessa específica antes do formulário;
 5. faixa curta de fatos da sessão;

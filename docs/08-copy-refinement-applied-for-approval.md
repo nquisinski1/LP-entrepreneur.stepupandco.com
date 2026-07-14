@@ -8,7 +8,7 @@ Estado: aplicado na versão autorizada para o primeiro push ao GitHub; Hostinger
 
 ## Melhoria visual incorporada após a revisão
 
-O primeiro viewport agora combina a copy refinada, o CTA e uma área de vídeo dedicada. Foi reutilizado o vídeo de convite presente na landing canônica da campanha, sem alterar seu conteúdo ou inventar uma nova URL.
+O primeiro viewport agora combina a copy refinada, o CTA e uma coluna editorial dedicada ao vídeo. O Reel foi alinhado ao topo do conteúdo, recebeu moldura própria e deixou de competir com a fotografia de fundo. Foi reutilizado o vídeo de convite presente na landing canônica da campanha, sem alterar seu conteúdo ou inventar uma nova URL.
 
 - origem técnica: `masterclass-a-charly/src/index.html`;
 - ID público: `Jw2DXKsDuGc`;
