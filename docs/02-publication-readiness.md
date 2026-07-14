@@ -2,7 +2,7 @@
 
 ## Estado
 
-Nina autorizou a publicação técnica da versão atual no GitHub em 14 de julho de 2026. O repositório definido é `nquisinski1/LP-entrepreneur.stepupandco.com`, na branch `main`. Hostinger, domínio público e tráfego permanecem pendentes. O formulário GHL foi incorporado, porém continua `IMPLEMENTED_UNVERIFIED`.
+Nina autorizou a publicação técnica da versão atual no GitHub em 14 de julho de 2026. O primeiro snapshot foi publicado no repositório público `nquisinski1/LP-entrepreneur.stepupandco.com`, branch `main`, commit `96077d329ac7b5a4df5220c48cdbd87b665f9b87`. Hostinger, domínio público e tráfego permanecem pendentes. O formulário GHL foi incorporado, porém continua `IMPLEMENTED_UNVERIFIED`.
 
 ## Arquitetura planejada
 
@@ -53,6 +53,7 @@ Um registro de teste só passa quando houver evidência de:
 - [x] Arquivos estáticos de raiz gerados e validados localmente.
 - [x] Nome do repositório fornecido por Nina.
 - [x] Branch de produção e estrutura estática definidas.
+- [x] Commit e arquivos de raiz confirmados no GitHub.
 
 ## Checklist antes de publicar na Hostinger
 

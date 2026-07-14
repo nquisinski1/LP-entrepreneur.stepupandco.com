@@ -14,11 +14,11 @@ Estado correto:
 
 - conteúdo e design: `IMPLEMENTED_UNVERIFIED`;
 - formulário GHL incorporado: `IMPLEMENTED_UNVERIFIED`;
-- GitHub: `AUTHORIZED` para o primeiro push em `main`;
+- GitHub: `PUBLISHED_TECHNICAL` em `main`, snapshot inicial `96077d3`;
 - Hostinger e domínio: `NOT_STARTED`;
 - tráfego: bloqueado.
 
-O snapshot atual foi autorizado para publicação técnica no GitHub. Os bloqueios P0 continuam vigentes antes da Hostinger receber tráfego.
+O snapshot atual foi publicado tecnicamente no GitHub. Os bloqueios P0 continuam vigentes antes da Hostinger receber tráfego.
 
 ## Decisões de design aplicadas
 

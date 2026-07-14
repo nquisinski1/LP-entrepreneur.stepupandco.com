@@ -5,7 +5,9 @@ Data: 14 de julho de 2026.
 ## Repositório de produção
 
 - Repositório: `https://github.com/nquisinski1/LP-entrepreneur.stepupandco.com`
+- Visibilidade: público
 - Branch: `main`
+- Snapshot inicial verificado: `96077d329ac7b5a4df5220c48cdbd87b665f9b87`
 - Tipo: site estático
 - Arquivo de entrada: `index.html`
 - Domínio planejado: `entrepreneur.stepupandco.com`

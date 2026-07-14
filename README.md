@@ -32,7 +32,7 @@ O host DNS planejado é `entrepreneur`. O destino CNAME ou A só será definido 
 - Vídeo no hero: vídeo oficial da campanha-base apresentado em formato vertical `9:16` de Reels, com poster real de Harold, carregamento por clique e modo de privacidade aprimorada; adequação final ao segmento fundador aguarda aprovação de Nina.
 - Formulário e CRM: formulário GHL `B012026` (`54sMiHUqUC3vF18mlK8P`) incorporado por solicitação de Nina, mas ainda sem teste ponta a ponta.
 - Portão antes do GitHub: autorização explícita recebida em 14 de julho de 2026 para publicar a versão atual.
-- GitHub: `https://github.com/nquisinski1/LP-entrepreneur.stepupandco.com`, branch de produção `main`.
+- GitHub: publicado em `https://github.com/nquisinski1/LP-entrepreneur.stepupandco.com`, repositório público, branch de produção `main`.
 - Hostinger: nenhuma publicação realizada.
 
 ## Estrutura

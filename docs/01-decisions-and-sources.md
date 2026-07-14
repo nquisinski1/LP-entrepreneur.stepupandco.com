@@ -18,6 +18,7 @@
 | D-012 | Sessão | A versão publicada no GitHub usa 5 de agosto, 7:00 p. m. Panamá e 120 minutos; esses dados ainda devem ser reconfirmados antes do tráfego. | Incluída no snapshot autorizado |
 | D-013 | GitHub | Repositório oficial desta LP: `nquisinski1/LP-entrepreneur.stepupandco.com`, branch `main`. | Autorizada em 2026-07-14 |
 | D-014 | Publicação | Nina autorizou o primeiro push da versão atual ao GitHub; Hostinger permanece como etapa posterior e separada. | Confirmada em 2026-07-14 |
+| D-015 | Publicação | O primeiro snapshot foi publicado no repositório público, branch `main`, commit `96077d329ac7b5a4df5220c48cdbd87b665f9b87`. | Verificada em 2026-07-14 |
 
 ## Fontes obrigatórias
 
