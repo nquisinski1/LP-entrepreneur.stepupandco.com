@@ -4,7 +4,7 @@ window.STEPUP_FOUNDER_LP_CONFIG = {
     pageId: "entrepreneur_masterclass_founder",
     audience: "founder",
     funnelStage: "p1_registration",
-    buildVersion: "2026-07-14.6"
+    buildVersion: "2026-07-16.5"
   },
   session: {
     startsAt: "2026-08-05T19:00:00-05:00",
@@ -17,13 +17,15 @@ window.STEPUP_FOUNDER_LP_CONFIG = {
     youtubeId: "Jw2DXKsDuGc",
     source: "canonical_campaign_lp",
     privacyEnhanced: true,
-    loadStrategy: "on_interaction"
+    loadStrategy: "on_interaction",
+    presentation: "large_16_9"
   },
   form: {
     embedUrl: "https://app.stepupandco.com/widget/form/54sMiHUqUC3vF18mlK8P",
     formId: "54sMiHUqUC3vF18mlK8P",
     formName: "B012026",
     iframeHeight: 575,
+    popupOpenOnLoad: true,
     thankYouUrl: "https://thank-you.stepupandco.com/",
     integrationStatus: "IMPLEMENTED_UNVERIFIED"
   }

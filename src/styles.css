@@ -13,6 +13,10 @@
   --blue: #60a8da;
   --terracotta: #bd442a;
   --terracotta-dark: #96351f;
+  --cta: #ff623e;
+  --cta-hover: #ff7a52;
+  --cta-active: #e94b2d;
+  --cta-text: #071321;
   --line-dark: rgba(255, 255, 255, 0.16);
   --line-light: rgba(17, 24, 32, 0.16);
   --shadow: 0 28px 70px rgba(3, 9, 20, 0.18);
@@ -40,6 +44,10 @@ body {
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+body.modal-open {
+  overflow: hidden;
 }
 
 body,
@@ -198,16 +206,33 @@ footer a:focus-visible {
 }
 
 .button-primary {
-  background: var(--terracotta);
-  color: var(--white);
+  border-color: var(--navy);
+  background: var(--cta);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 14px 38px rgba(255, 98, 62, 0.46);
+  color: var(--cta-text);
 }
 
 .button-primary:hover {
-  background: var(--terracotta-dark);
+  border-color: var(--navy);
+  background: var(--cta-hover);
+}
+
+.button-primary:active {
+  background: var(--cta-active);
+  transform: translateY(0);
+}
+
+.button-primary:focus-visible,
+.mobile-cta:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--navy);
 }
 
 .button-small {
-  min-height: 42px;
+  min-height: 46px;
   padding: 10px 18px;
   border-color: rgba(255, 255, 255, 0.52);
   color: var(--white);
@@ -219,9 +244,20 @@ footer a:focus-visible {
   color: var(--navy);
 }
 
+.button-primary.button-small {
+  border-color: var(--navy);
+  background: var(--cta);
+  color: var(--cta-text);
+}
+
+.button-primary.button-small:hover {
+  border-color: var(--navy);
+  background: var(--cta-hover);
+}
+
 .hero {
   position: relative;
-  min-height: 900px;
+  min-height: auto;
   overflow: hidden;
   background: var(--navy);
   color: var(--white);
@@ -258,17 +294,17 @@ footer a:focus-visible {
   z-index: 2;
   display: grid;
   width: min(calc(100% - 48px), var(--content));
-  min-height: 900px;
+  min-height: auto;
   margin-inline: auto;
-  padding: 146px 0 66px;
-  grid-template-columns: minmax(0, 1fr) minmax(340px, 400px);
+  padding: 146px 0 86px;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: clamp(44px, 5vw, 72px);
+  gap: clamp(44px, 5vw, 64px);
 }
 
 .hero-content {
   min-width: 0;
-  max-width: 740px;
+  max-width: 920px;
   padding-top: 0;
 }
 
@@ -351,17 +387,18 @@ footer a:focus-visible {
 .hero-video-column {
   position: relative;
   display: grid;
-  width: 100%;
+  width: min(1060px, 100%);
   align-self: start;
-  justify-items: end;
-  padding: 0 18px 28px 0;
+  justify-self: center;
+  justify-items: stretch;
+  padding: 0;
   isolation: isolate;
 }
 
 .hero-video-column::before {
   position: absolute;
   z-index: -1;
-  inset: 38px -4px 0 48px;
+  inset: 46px -4px 0 58px;
   border: 1px solid rgba(96, 168, 218, 0.24);
   border-radius: 32px;
   background: linear-gradient(145deg, rgba(96, 168, 218, 0.1), rgba(3, 9, 20, 0.18));
@@ -371,10 +408,10 @@ footer a:focus-visible {
 .hero-video-column::after {
   position: absolute;
   z-index: -2;
-  top: 22%;
-  right: 4%;
-  width: 220px;
-  height: 220px;
+  top: 18%;
+  right: 12%;
+  width: 320px;
+  height: 320px;
   border-radius: 50%;
   background: rgba(96, 168, 218, 0.16);
   content: "";
@@ -382,20 +419,21 @@ footer a:focus-visible {
 }
 
 .hero-video-card {
-  width: min(100%, 360px);
+  width: 100%;
   min-width: 0;
-  justify-self: end;
-  padding: 10px;
+  justify-self: stretch;
+  padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 24px;
+  border-radius: 12px;
   background: linear-gradient(155deg, rgba(20, 37, 58, 0.96), rgba(3, 9, 20, 0.96));
   box-shadow: 0 34px 90px rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(16px);
+  overflow: hidden;
 }
 
 .hero-video-kicker {
   margin: 0;
-  padding: 7px 8px 12px;
+  padding: 14px 16px;
   color: var(--gold);
   font-size: 0.63rem;
   font-weight: 700;
@@ -406,9 +444,9 @@ footer a:focus-visible {
 .hero-video-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 0;
   background: #000;
 }
 
@@ -434,7 +472,7 @@ footer a:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 42%;
+  object-position: 50% 38%;
   transition: transform 280ms ease;
 }
 
@@ -460,7 +498,7 @@ footer a:focus-visible {
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.74);
   border-radius: 50%;
-  background: rgba(189, 68, 42, 0.94);
+  background: rgba(240, 90, 54, 0.96);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
   transform: translate(-50%, -58%);
   transition: background 160ms ease, transform 160ms ease;
@@ -477,7 +515,7 @@ footer a:focus-visible {
 }
 
 .hero-video:hover .hero-video-play {
-  background: var(--terracotta-dark);
+  background: var(--cta-hover);
   transform: translate(-50%, -58%) scale(1.05);
 }
 
@@ -496,7 +534,7 @@ footer a:focus-visible {
 .hero-video-label strong {
   margin-bottom: 4px;
   font-family: var(--serif);
-  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  font-size: clamp(1.45rem, 2.5vw, 2.3rem);
   font-weight: 400;
   line-height: 1.12;
 }
@@ -510,7 +548,7 @@ footer a:focus-visible {
 .hero-video-note,
 .hero-video-message {
   margin: 0;
-  padding: 11px 8px 3px;
+  padding: 12px 16px 14px;
   color: rgba(255, 255, 255, 0.52);
   font-size: 0.63rem;
   line-height: 1.45;
@@ -717,6 +755,51 @@ footer a:focus-visible {
   margin: 8px 0 0;
   color: rgba(255, 255, 255, 0.68);
   font-size: 0.84rem;
+}
+
+.form-card-cta {
+  display: grid;
+  gap: 20px;
+}
+
+.form-card-cta .form-card-heading {
+  margin-bottom: 0;
+}
+
+.form-card-benefits {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 10px;
+  list-style: none;
+}
+
+.form-card-benefits li {
+  position: relative;
+  padding-left: 28px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.84rem;
+}
+
+.form-card-benefits li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--blue);
+  content: "✓";
+  font-weight: 700;
+}
+
+.form-card-cta .button {
+  width: 100%;
+}
+
+.form-card-cta .form-note {
+  margin-top: 0;
+}
+
+.form-card-cta .form-note a {
+  color: var(--white);
 }
 
 .ghl-form-frame {
@@ -1203,6 +1286,107 @@ footer a {
   display: none;
 }
 
+.registration-modal {
+  width: min(720px, calc(100% - 28px));
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  background: var(--navy);
+  box-shadow: 0 34px 100px rgba(3, 9, 20, 0.62);
+  color: var(--white);
+}
+
+.registration-modal:not([open]) {
+  display: none;
+}
+
+.registration-modal[open] {
+  position: fixed;
+  z-index: 1000;
+  inset: 14px 0;
+}
+
+.registration-modal::backdrop {
+  background: rgba(3, 9, 20, 0.84);
+  backdrop-filter: blur(8px);
+}
+
+.registration-modal-shell {
+  position: relative;
+  padding: 34px;
+  background:
+    radial-gradient(circle at 92% 4%, rgba(96, 168, 218, 0.18), transparent 28%),
+    var(--navy);
+}
+
+.registration-modal-close {
+  position: sticky;
+  z-index: 2;
+  top: 12px;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  margin: 0 0 -46px auto;
+  padding: 0;
+  place-items: center;
+  border: 2px solid var(--navy);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--navy);
+  cursor: pointer;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.registration-modal-close:hover {
+  background: var(--cta);
+}
+
+.registration-modal-close:focus-visible,
+.registration-modal-heading h2:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.registration-modal-heading {
+  padding: 4px 64px 4px 2px;
+}
+
+.registration-modal-heading .eyebrow {
+  margin-bottom: 12px;
+}
+
+.registration-modal-heading h2 {
+  max-width: 580px;
+  margin-bottom: 12px;
+  color: var(--white);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+}
+
+.registration-modal-heading > p:last-child {
+  max-width: 560px;
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.registration-modal-form {
+  min-height: 575px;
+  margin-top: 26px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.registration-modal-note {
+  margin: 14px 2px 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.74rem;
+  text-align: center;
+}
+
 @media (max-width: 1060px) {
   .site-header > p {
     display: none;
@@ -1213,7 +1397,7 @@ footer a {
   }
 
   .hero-inner {
-    grid-template-columns: minmax(0, 1fr) minmax(320px, 360px);
+    grid-template-columns: minmax(0, 1fr);
     gap: 34px;
   }
 
@@ -1222,7 +1406,7 @@ footer a {
   }
 
   .hero-video-column {
-    padding-right: 0;
+    padding: 0;
   }
 
   .registration {
@@ -1295,10 +1479,10 @@ footer a {
   }
 
   .hero-video-column {
-    width: min(390px, 100%);
+    width: 100%;
     justify-self: center;
-    justify-items: center;
-    padding: 0 18px 26px 0;
+    justify-items: stretch;
+    padding: 0;
   }
 
   .hero-video-column::before {
@@ -1306,8 +1490,8 @@ footer a {
   }
 
   .hero-video-card {
-    width: min(350px, 100%);
-    justify-self: center;
+    width: 100%;
+    justify-self: stretch;
   }
 
   .hero h1 {
@@ -1467,8 +1651,8 @@ footer a {
   }
 
   .hero-video-column {
-    width: min(340px, 100%);
-    padding: 0 14px 22px 0;
+    width: 100%;
+    padding: 0;
   }
 
   .hero-video-column::before {
@@ -1482,9 +1666,9 @@ footer a {
   }
 
   .hero-video-card {
-    width: min(310px, 100%);
-    border-radius: 20px;
-    padding: 8px;
+    width: 100%;
+    border-radius: 10px;
+    padding: 0;
   }
 
   .hero-video-kicker {
@@ -1639,15 +1823,46 @@ footer a {
     align-items: center;
     justify-content: center;
     padding: 14px 18px;
-    background: var(--terracotta);
-    box-shadow: 0 -8px 24px rgba(3, 9, 20, 0.18);
-    color: var(--white);
+    border-top: 2px solid var(--navy);
+    background: var(--cta);
+    box-shadow: 0 -10px 28px rgba(240, 90, 54, 0.28);
+    color: var(--cta-text);
     font-size: 0.74rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-align: center;
     text-decoration: none;
     text-transform: uppercase;
+  }
+
+  .registration-modal {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .registration-modal[open] {
+    inset: 0;
+  }
+
+  .registration-modal-shell {
+    min-height: 100%;
+    padding: 22px 14px 28px;
+  }
+
+  .registration-modal-heading {
+    padding: 12px 54px 0 4px;
+  }
+
+  .registration-modal-heading h2 {
+    font-size: clamp(2.25rem, 11vw, 3.35rem);
+  }
+
+  .registration-modal-form {
+    margin-top: 22px;
   }
 }
 

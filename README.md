@@ -29,8 +29,9 @@ O host DNS planejado é `entrepreneur`. O destino CNAME ou A só será definido 
 - Conteúdo da landing: concluído em `docs/04-founder-landing-content-for-approval.md` para aprovação de Nina.
 - Modelos e direção cromática: analisados em `docs/05-lp-model-and-color-analysis-founder.md` para aprovação de Nina.
 - HTML, CSS e estética: versão atual incluída no escopo autorizado para o primeiro push.
-- Vídeo no hero: vídeo oficial da campanha-base apresentado em formato vertical `9:16`, dentro de uma coluna editorial própria, com poster real de Harold, carregamento por clique e modo de privacidade aprimorada; adequação final ao segmento fundador aguarda aprovação de Nina.
+- Vídeo no hero: vídeo oficial da campanha-base apresentado em formato grande `16:9`, centralizado e com largura útil equivalente aos `1060px` da primeira LP para manter equivalência visual no teste A/B; poster real de Harold, carregamento por clique e modo de privacidade aprimorada.
 - Formulário e CRM: formulário GHL `B012026` (`54sMiHUqUC3vF18mlK8P`) incorporado por solicitação de Nina, mas ainda sem teste ponta a ponta.
+- Pop-up de registro: o único iframe GHL abre imediatamente em um diálogo acessível e pode ser reaberto por todos os CTAs; permanece `IMPLEMENTED_UNVERIFIED` até o teste real no GHL.
 - Portão antes do GitHub: autorização explícita recebida em 14 de julho de 2026 para publicar a versão atual.
 - GitHub: publicado em `https://github.com/nquisinski1/LP-entrepreneur.stepupandco.com`, repositório público, branch de produção `main`.
 - Hostinger: nenhuma publicação realizada.

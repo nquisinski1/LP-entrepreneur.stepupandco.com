@@ -8,7 +8,15 @@ A primeira versão funcional da landing page do empresário fundador foi constru
 
 Em 14 de julho de 2026, a copy recebeu uma segunda versão local baseada na análise dos materiais Paladar. O refinamento está documentado em `docs/08-copy-refinement-applied-for-approval.md` e continua sujeito à aprovação de Nina.
 
-Na revisão seguinte, o hero passou a exibir uma coluna editorial dedicada ao vídeo oficial usado na landing canônica da mesma campanha (`Jw2DXKsDuGc`). O vídeo aparece no primeiro viewport em formato vertical `9:16`, alinhado ao topo do conteúdo, usa a fotografia de Harold no palco como poster e só solicita o player do YouTube após o clique. A fotografia de fundo foi reduzida a uma textura discreta para não competir com o Reel. A reutilização é uma decisão de implementação baseada na origem canônica; Nina ainda deve aprovar sua adequação específica ao empresário fundador.
+Na revisão seguinte, o hero passou a exibir o vídeo oficial usado na landing canônica da mesma campanha (`Jw2DXKsDuGc`) em formato grande `16:9`, centralizado e com largura útil máxima equivalente aos `1060px` da primeira LP. A decisão alinha a área visual do VSL à primeira LP para comparação A/B. O poster usa a fotografia de Harold no palco e o player do YouTube só é solicitado após o clique.
+
+Por solicitação de Nina, o formulário GHL passou a abrir imediatamente em um pop-up. A implementação usa um único iframe, permite fechar por botão, tecla `Esc` ou fundo e permite reabrir o diálogo por todos os CTAs. A abertura do pop-up não dispara `Lead`; o status continua `IMPLEMENTED_UNVERIFIED` até o registro real ser confirmado no GHL.
+
+Os CTAs usam coral luminoso `#FF623E` com texto navy `#071321`. O contraste calculado é `6.29:1` no estado normal, `7.26:1` no hover e `4.90:1` no estado ativo. Em superfícies claras, a borda navy mantém a identificação visual do componente.
+
+Em 16 de julho de 2026, a versão visual foi marcada como `2026-07-16.5` nos arquivos públicos para evitar que o navegador continue exibindo uma composição anterior em cache. O formulário agora chega aberto no HTML inicial, o JavaScript o promove imediatamente a modal e o evento de restauração de página o reabre quando a navegação volta do cache. O diálogo também volta ao topo sempre que abre ou reabre, inclusive após o embed GHL carregar em telas móveis.
+
+A atribuição agora separa `first_touch` e `last_touch`, preserva UTMs, `fbclid` e IDs de campanha e encaminha landing, referrer sanitizado e timestamps ao iframe. A persistência real desses campos no contato GHL continua sem prova. `_fbp`, `_fbc` e versão/timestamp de consentimento permanecem bloqueados até a política de consentimento e o mapeamento de campos no GHL serem aprovados.
 
 Estado correto:
 
@@ -25,7 +33,7 @@ O snapshot atual foi publicado tecnicamente no GitHub. Os bloqueios P0 continuam
 A referência Cardone foi transferida como estrutura, não como cópia:
 
 1. hero escuro com apresentador real;
-2. copy e CTA à esquerda e Reel em coluna editorial própria à direita no desktop;
+2. copy e CTA seguidos por VSL grande `16:9`, equivalente à primeira LP;
 3. data, hora e acesso visíveis imediatamente;
 4. promessa específica antes do formulário;
 5. faixa curta de fatos da sessão;
@@ -95,7 +103,7 @@ Estado correto: `IMPLEMENTED_UNVERIFIED`.
 - formulário GHL `B012026` com altura explícita de `575px`;
 - captura local de UTMs e IDs permitidos;
 - eventos locais sem PII para `landing_viewed`, `cta_clicked` e carregamento do formulário;
-- vídeo oficial da campanha-base em formato vertical `9:16`, com `youtube-nocookie.com`, carregamento após clique e evento diagnóstico `video_started` sem PII;
+- vídeo oficial da campanha-base em formato grande `16:9`, com limite de `1060px`, `youtube-nocookie.com`, carregamento após clique e evento diagnóstico `video_started` sem PII;
 - fallback de contagem após a sessão;
 - suporte a `prefers-reduced-motion`;
 - script de validação sem dependências externas;

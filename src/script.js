@@ -27,42 +27,84 @@
     } catch (_error) {
       stored = {};
     }
-    const latest = {};
+    const latestCampaign = {};
 
     allowedAttributionKeys.forEach((key) => {
       const value = current.get(key);
-      if (value) latest[key] = value.slice(0, 180);
+      if (value) latestCampaign[key] = value.slice(0, 180);
     });
 
-    const merged = {
-      ...stored,
-      ...latest,
+    let sanitizedReferrer = "";
+    if (document.referrer) {
+      try {
+        const referrerUrl = new URL(document.referrer);
+        sanitizedReferrer = `${referrerUrl.origin}${referrerUrl.pathname}`.slice(0, 300);
+      } catch (_error) {
+        sanitizedReferrer = "";
+      }
+    }
+
+    const latestTouch = {
+      ...latestCampaign,
       landing_url: window.location.origin + window.location.pathname,
-      referrer: document.referrer ? document.referrer.slice(0, 300) : "",
+      referrer: sanitizedReferrer,
       audience: "founder",
       captured_at: new Date().toISOString()
     };
 
+    const legacyTouch = {};
+    allowedAttributionKeys.forEach((key) => {
+      if (stored[key]) legacyTouch[key] = stored[key];
+    });
+    ["landing_url", "referrer", "audience", "captured_at"].forEach((key) => {
+      if (stored[key]) legacyTouch[key] = stored[key];
+    });
+
+    const firstTouch = stored.first_touch || (
+      Object.keys(legacyTouch).length ? legacyTouch : latestTouch
+    );
+    const attribution = {
+      first_touch: firstTouch,
+      last_touch: latestTouch
+    };
+
     try {
-      localStorage.setItem("stepup_founder_attribution", JSON.stringify(merged));
+      localStorage.setItem("stepup_founder_attribution", JSON.stringify(attribution));
     } catch (_error) {
       // A página e o formulário continuam funcionais quando o armazenamento é bloqueado.
     }
-    return merged;
+    return attribution;
   }
 
   function forwardAttributionToForm(attribution) {
-    const frame = document.querySelector("[data-form-id]");
+    const frames = document.querySelectorAll("[data-form-id]");
     const embedUrl = config.form?.embedUrl;
-    if (!frame || !embedUrl) return;
+    if (!frames.length || !embedUrl) return;
 
-    const url = new URL(embedUrl);
-    allowedAttributionKeys.forEach((key) => {
-      if (attribution[key]) url.searchParams.set(key, attribution[key]);
+    frames.forEach((frame) => {
+      const url = new URL(embedUrl);
+      allowedAttributionKeys.forEach((key) => {
+        const firstValue = attribution.first_touch?.[key];
+        const lastValue = attribution.last_touch?.[key];
+        if (firstValue) url.searchParams.set(`first_${key}`, firstValue);
+        if (lastValue) {
+          url.searchParams.set(key, lastValue);
+          url.searchParams.set(`last_${key}`, lastValue);
+        }
+      });
+
+      ["landing_url", "referrer", "captured_at"].forEach((key) => {
+        const firstValue = attribution.first_touch?.[key];
+        const lastValue = attribution.last_touch?.[key];
+        if (firstValue) url.searchParams.set(`first_${key}`, firstValue);
+        if (lastValue) url.searchParams.set(`last_${key}`, lastValue);
+      });
+
+      url.searchParams.set("landing_audience", "founder");
+      url.searchParams.set("form_instance", frame.dataset.formInstance || "unknown");
+
+      if (frame.src !== url.toString()) frame.src = url.toString();
     });
-    url.searchParams.set("landing_audience", "founder");
-
-    if (frame.src !== url.toString()) frame.src = url.toString();
   }
 
   function initializeCtaTracking() {
@@ -73,6 +115,96 @@
           audience: "founder"
         });
       });
+    });
+  }
+
+  function initializeRegistrationModal() {
+    const dialog = document.querySelector("[data-registration-modal]");
+    const closeButton = dialog?.querySelector("[data-registration-modal-close]");
+    const title = dialog?.querySelector("#registration-modal-title");
+    const registrationFrame = dialog?.querySelector("[data-form-id]");
+    const triggers = document.querySelectorAll("[data-open-registration]");
+
+    if (!dialog) return;
+
+    if (typeof dialog.showModal !== "function") {
+      document.body.classList.add("modal-open");
+      return;
+    }
+
+    if (dialog.hasAttribute("open")) dialog.close();
+
+    let lastInvoker = null;
+    let closeReason = "dismissed";
+
+    const resetModalViewport = () => {
+      if (!dialog.open) return;
+      dialog.scrollTop = 0;
+      title?.focus({ preventScroll: true });
+    };
+
+    const openDialog = (trigger, invoker = null) => {
+      lastInvoker = invoker;
+      if (!dialog.open) {
+        dialog.scrollTop = 0;
+        dialog.showModal();
+        document.body.classList.add("modal-open");
+        pushEvent("registration_popup_opened", {
+          trigger,
+          audience: "founder"
+        });
+      }
+      window.requestAnimationFrame(resetModalViewport);
+    };
+
+    registrationFrame?.addEventListener("load", () => {
+      window.requestAnimationFrame(resetModalViewport);
+      window.setTimeout(resetModalViewport, 350);
+    }, { once: true });
+
+    triggers.forEach((trigger) => {
+      trigger.setAttribute("aria-haspopup", "dialog");
+      trigger.setAttribute("aria-controls", dialog.id);
+      trigger.addEventListener("click", (event) => {
+        event.preventDefault();
+        closeReason = "dismissed";
+        openDialog(trigger.dataset.location || "cta", trigger);
+      });
+    });
+
+    closeButton?.addEventListener("click", () => {
+      closeReason = "close_button";
+      dialog.close();
+    });
+
+    dialog.addEventListener("cancel", () => {
+      closeReason = "escape";
+    });
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      closeReason = "backdrop";
+      dialog.close();
+    });
+
+    dialog.addEventListener("close", () => {
+      document.body.classList.remove("modal-open");
+      pushEvent("registration_popup_closed", {
+        reason: closeReason,
+        audience: "founder"
+      });
+      if (lastInvoker instanceof HTMLElement) lastInvoker.focus();
+      lastInvoker = null;
+      closeReason = "dismissed";
+    });
+
+    if (config.form?.popupOpenOnLoad !== false) {
+      openDialog("immediate");
+    }
+
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted || config.form?.popupOpenOnLoad === false || dialog.open) return;
+      openDialog("page_restored");
     });
   }
 
@@ -146,17 +278,21 @@
   }
 
   function initializeFormStatus() {
-    const frame = document.querySelector("[data-form-id]");
-    if (!frame) return;
-    frame.addEventListener("load", () => {
-      frame.dataset.loaded = "true";
-      pushEvent("registration_form_loaded", { audience: "founder" });
+    document.querySelectorAll("[data-form-id]").forEach((frame) => {
+      frame.addEventListener("load", () => {
+        frame.dataset.loaded = "true";
+        pushEvent("registration_form_loaded", {
+          audience: "founder",
+          instance: frame.dataset.formInstance || "unknown"
+        });
+      });
     });
   }
 
   const attribution = getAttribution();
   forwardAttributionToForm(attribution);
   initializeCtaTracking();
+  initializeRegistrationModal();
   initializeHeroVideo();
   initializeCountdown();
   initializeFormStatus();

@@ -8,11 +8,11 @@ Estado: aplicado na versão autorizada para o primeiro push ao GitHub; Hostinger
 
 ## Melhoria visual incorporada após a revisão
 
-O primeiro viewport agora combina a copy refinada, o CTA e uma coluna editorial dedicada ao vídeo. O Reel foi alinhado ao topo do conteúdo, recebeu moldura própria e deixou de competir com a fotografia de fundo. Foi reutilizado o vídeo de convite presente na landing canônica da campanha, sem alterar seu conteúdo ou inventar uma nova URL.
+O hero agora combina a copy refinada, CTAs de alto contraste e o VSL em formato grande `16:9`, com o mesmo limite de largura da primeira LP. Foi reutilizado o vídeo de convite presente na landing canônica da campanha, sem alterar seu conteúdo ou inventar uma nova URL. O formulário GHL abre imediatamente em pop-up e continua disponível pelos CTAs após ser fechado.
 
 - origem técnica: `masterclass-a-charly/src/index.html`;
 - ID público: `Jw2DXKsDuGc`;
-- formato visual: vertical `9:16`, como Reels;
+- formato visual: grande `16:9`, centralizado e com largura útil equivalente ao limite de `1060px` da primeira LP;
 - poster: fotografia real de Harold no palco;
 - carregamento: somente após clique;
 - privacidade: `youtube-nocookie.com`;
