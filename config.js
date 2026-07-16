@@ -4,7 +4,7 @@ window.STEPUP_FOUNDER_LP_CONFIG = {
     pageId: "entrepreneur_masterclass_founder",
     audience: "founder",
     funnelStage: "p1_registration",
-    buildVersion: "2026-07-16.5"
+    buildVersion: "2026-07-16.10"
   },
   session: {
     startsAt: "2026-08-05T19:00:00-05:00",
@@ -25,7 +25,7 @@ window.STEPUP_FOUNDER_LP_CONFIG = {
     formId: "54sMiHUqUC3vF18mlK8P",
     formName: "B012026",
     iframeHeight: 575,
-    popupOpenOnLoad: true,
+    popupOpenOnLoad: false,
     thankYouUrl: "https://thank-you.stepupandco.com/",
     integrationStatus: "IMPLEMENTED_UNVERIFIED"
   }

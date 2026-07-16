@@ -16,7 +16,13 @@
 
   function pushEvent(eventName, properties = {}) {
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: eventName, ...properties });
+    window.dataLayer.push({
+      ...properties,
+      event: eventName,
+      page_id: config.page?.pageId || "unknown",
+      build_version: config.page?.buildVersion || "unknown",
+      funnel_stage: config.page?.funnelStage || "unknown"
+    });
   }
 
   function getAttribution() {
@@ -118,6 +124,48 @@
     });
   }
 
+  function initializeMobileStickyCta() {
+    const stickyCta = document.querySelector("[data-mobile-sticky]");
+    const heroCta = document.querySelector('.hero [data-location="hero"]');
+    if (!stickyCta || !heroCta) return;
+
+    const mobileQuery = window.matchMedia("(max-width: 560px)");
+    let heroCtaVisible = true;
+
+    const render = () => {
+      const shouldShow = mobileQuery.matches && !heroCtaVisible;
+      stickyCta.classList.toggle("is-visible", shouldShow);
+      stickyCta.setAttribute("aria-hidden", String(!shouldShow));
+    };
+
+    if (typeof window.IntersectionObserver !== "function") {
+      const updateFromPosition = () => {
+        const rect = heroCta.getBoundingClientRect();
+        heroCtaVisible = rect.bottom > 0 && rect.top < window.innerHeight;
+        render();
+      };
+      window.addEventListener("scroll", updateFromPosition, { passive: true });
+      window.addEventListener("resize", updateFromPosition);
+      updateFromPosition();
+      return;
+    }
+
+    const observer = new window.IntersectionObserver((entries) => {
+      const [entry] = entries;
+      if (!entry) return;
+      heroCtaVisible = entry.isIntersecting;
+      render();
+    }, { threshold: [0] });
+
+    observer.observe(heroCta);
+    if (typeof mobileQuery.addEventListener === "function") {
+      mobileQuery.addEventListener("change", render);
+    } else {
+      mobileQuery.addListener(render);
+    }
+    render();
+  }
+
   function initializeRegistrationModal() {
     const dialog = document.querySelector("[data-registration-modal]");
     const closeButton = dialog?.querySelector("[data-registration-modal-close]");
@@ -198,12 +246,12 @@
       closeReason = "dismissed";
     });
 
-    if (config.form?.popupOpenOnLoad !== false) {
+    if (config.form?.popupOpenOnLoad === true) {
       openDialog("immediate");
     }
 
     window.addEventListener("pageshow", (event) => {
-      if (!event.persisted || config.form?.popupOpenOnLoad === false || dialog.open) return;
+      if (!event.persisted || config.form?.popupOpenOnLoad !== true || dialog.open) return;
       openDialog("page_restored");
     });
   }
@@ -289,12 +337,62 @@
     });
   }
 
+  function initializeConversionStageTracking() {
+    const stages = document.querySelectorAll("[data-conversion-stage]");
+    const registrationDialog = document.querySelector("[data-registration-modal]");
+    if (!stages.length) return;
+
+    const viewedStages = new Set();
+    const recordStage = (element) => {
+      const stage = element.dataset.conversionStage;
+      if (!stage || viewedStages.has(stage)) return;
+      viewedStages.add(stage);
+      pushEvent("conversion_stage_viewed", {
+        stage,
+        audience: "founder"
+      });
+    };
+
+    const startObserver = () => {
+      if (typeof window.IntersectionObserver !== "function") {
+        recordStage(stages[0]);
+        return;
+      }
+
+      const observer = new window.IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting || entry.intersectionRatio < 0.1) return;
+          recordStage(entry.target);
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: [0.1] });
+
+      stages.forEach((stage) => observer.observe(stage));
+    };
+
+    if (registrationDialog?.open) {
+      const startObserverAfterModalClose = () => {
+        if (registrationDialog.open) {
+          registrationDialog.addEventListener("close", startObserverAfterModalClose, { once: true });
+          return;
+        }
+        startObserver();
+      };
+      registrationDialog.addEventListener("close", startObserverAfterModalClose, { once: true });
+      return;
+    }
+
+    startObserver();
+  }
+
   const attribution = getAttribution();
   forwardAttributionToForm(attribution);
   initializeCtaTracking();
+  initializeMobileStickyCta();
   initializeRegistrationModal();
   initializeHeroVideo();
   initializeCountdown();
   initializeFormStatus();
   pushEvent("landing_viewed", { audience: "founder" });
+  initializeConversionStageTracking();
 })();

@@ -15,8 +15,8 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Libre+Caslon+Display&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=2026-07-16.5" />
-    <script src="./config.js?v=2026-07-16.5"></script>
+    <link rel="stylesheet" href="./styles.css?v=2026-07-16.10" />
+    <script src="./config.js?v=2026-07-16.10"></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -44,13 +44,13 @@
     </header>
 
     <main id="contenido">
-      <section class="hero" id="inicio">
+      <section class="hero" id="inicio" data-conversion-stage="promise">
         <div class="hero-image" aria-hidden="true">
           <img src="./assets/harold-founder-hero.jpeg" alt="" fetchpriority="high" />
         </div>
         <div class="hero-overlay" aria-hidden="true"></div>
 
-        <div class="hero-inner">
+        <div class="hero-inner" data-opening-sequence="phrase-cta-video">
           <div class="hero-content">
             <div class="event-chip">
               <span>5 de agosto</span>
@@ -63,14 +63,12 @@
               <em>Ahora toca construirla para que sobreviva sin ti.</em>
             </h1>
             <p class="hero-copy">
-              Convierte el criterio, las relaciones y la forma de decidir que hicieron crecer tu
-              empresa en una manera de operar que el equipo pueda sostener, sin perder cultura,
-              control ni identidad.
+              Convierte lo que depende de ti en una empresa que tu equipo pueda sostener sin
+              perder cultura, control ni identidad.
             </p>
-            <p class="hero-qualifier">
-              Para fundadores que ya tienen equipo y clientes, pero todavía ven decisiones
-              importantes, excepciones y relaciones clave volver a su teléfono.
-            </p>
+          </div>
+
+          <div class="hero-post-video-actions">
             <div class="hero-actions">
               <a
                 class="button button-primary"
@@ -83,9 +81,16 @@
               </a>
               <span>Online · En vivo · 120 minutos</span>
             </div>
+            <p class="registration-assurance" data-registration-assurance>
+              Registro gratuito · Formulario oficial de StepUp · Sesión en vivo
+            </p>
           </div>
 
-          <div class="hero-video-column" data-video-position="full-width-16-9">
+          <div
+            class="hero-video-column"
+            data-video-position="full-width-16-9"
+            data-video-priority="primary"
+          >
             <aside class="hero-video-card" aria-labelledby="hero-video-title">
               <p class="hero-video-kicker" id="hero-video-title">Una invitación de Harold Mesa</p>
               <div class="hero-video-stage" data-hero-video-stage>
@@ -115,6 +120,12 @@
               <p class="hero-video-message" data-hero-video-message role="status" hidden></p>
             </aside>
           </div>
+
+          <ul class="hero-signals" aria-label="Señales de dependencia del fundador">
+            <li class="hero-signal">Las decisiones sensibles vuelven a tu teléfono.</li>
+            <li class="hero-signal">Los clientes clave todavía piden tu presencia.</li>
+            <li class="hero-signal">Alejarte unos días cambia el ritmo de la operación.</li>
+          </ul>
         </div>
       </section>
 
@@ -125,7 +136,7 @@
         <div><strong>Gratis</strong><span>acceso mediante registro</span></div>
       </section>
 
-      <section class="registration section-dark" id="registro" aria-labelledby="registro-titulo">
+      <section class="registration section-dark" id="registro" aria-labelledby="registro-titulo" data-conversion-stage="registration">
         <div class="registration-copy">
           <p class="eyebrow eyebrow-blue">Reserva tu acceso</p>
           <h2 id="registro-titulo">Tu empresa puede crecer sin obligarte a estar en cada decisión.</h2>
@@ -163,11 +174,11 @@
             <strong>Reserva tu lugar</strong>
             <p>El formulario se abre en una ventana segura para completar tu registro.</p>
           </div>
-          <ul class="form-card-benefits">
-            <li>Registro gratuito.</li>
-            <li>Confirmación y acceso por correo.</li>
-            <li>Datos gestionados dentro del formulario oficial de StepUp.</li>
-          </ul>
+          <ol class="form-card-benefits registration-steps" data-registration-steps>
+            <li class="registration-step"><strong>Completa tus datos.</strong> El registro se gestiona en el formulario oficial de StepUp.</li>
+            <li class="registration-step"><strong>Verifica el registro.</strong> El formulario te indicará el siguiente paso.</li>
+            <li class="registration-step"><strong>Participa en vivo.</strong> Llega con una dependencia concreta que quieras revisar.</li>
+          </ol>
           <a
             class="button button-primary"
             href="https://app.stepupandco.com/widget/form/54sMiHUqUC3vF18mlK8P"
@@ -189,7 +200,7 @@
         </aside>
       </section>
 
-      <section class="recognition section-paper" aria-labelledby="dependencia-titulo">
+      <section class="recognition section-paper" aria-labelledby="dependencia-titulo" data-conversion-stage="recognition">
         <div class="section-heading">
           <p class="eyebrow">Lo que pasa cuando intentas soltar</p>
           <h2 id="dependencia-titulo">La empresa sigue avanzando. Pero demasiadas cosas todavía te esperan.</h2>
@@ -210,7 +221,7 @@
         </div>
       </section>
 
-      <section class="framework section-warm" id="metodo" aria-labelledby="metodo-titulo">
+      <section class="framework section-warm" id="metodo" aria-labelledby="metodo-titulo" data-conversion-stage="mechanism">
         <div class="section-heading centered">
           <p class="eyebrow">El mapa StepUp</p>
           <h2 id="metodo-titulo">Cinco fuerzas cambian el mercado. Siete pilares muestran cómo puede responder tu empresa.</h2>
@@ -267,7 +278,7 @@
         </div>
       </section>
 
-      <section class="agenda section-paper" id="agenda" aria-labelledby="agenda-titulo">
+      <section class="agenda section-paper" id="agenda" aria-labelledby="agenda-titulo" data-conversion-stage="value">
         <div class="section-heading">
           <p class="eyebrow">La agenda</p>
           <h2 id="agenda-titulo">Tres movimientos para entender qué depende de ti y por dónde empezar.</h2>
@@ -288,7 +299,7 @@
         </div>
       </section>
 
-      <section class="authority section-dark" id="harold" aria-labelledby="harold-titulo">
+      <section class="authority section-dark" id="harold" aria-labelledby="harold-titulo" data-conversion-stage="trust">
         <figure class="authority-image">
           <img
             src="./assets/harold-on-stage.jpg"
@@ -325,7 +336,7 @@
         </div>
       </section>
 
-      <section class="fit section-paper" aria-labelledby="fit-titulo">
+      <section class="fit section-paper" aria-labelledby="fit-titulo" data-conversion-stage="qualification">
         <div class="section-heading centered">
           <p class="eyebrow">Para quién es</p>
           <h2 id="fit-titulo">Para fundadores que quieren seguir siendo decisivos sin ser indispensables para todo.</h2>
@@ -354,7 +365,7 @@
         </div>
       </section>
 
-      <section class="faq section-warm" id="preguntas" aria-labelledby="faq-titulo">
+      <section class="faq section-warm" id="preguntas" aria-labelledby="faq-titulo" data-conversion-stage="objections">
         <div class="section-heading">
           <p class="eyebrow">Preguntas frecuentes</p>
           <h2 id="faq-titulo">Antes de reservar.</h2>
@@ -387,7 +398,7 @@
         </div>
       </section>
 
-      <section class="closing" aria-labelledby="cierre-titulo">
+      <section class="closing" aria-labelledby="cierre-titulo" data-conversion-stage="decision">
         <img src="./assets/stepup-white.png" alt="StepUp &amp; Company" loading="lazy" />
         <p>Lo que construiste merece seguir creciendo, incluso cuando no estés en cada decisión.</p>
         <h2 id="cierre-titulo">Tu empresa puede conservar tu criterio sin depender de tu disponibilidad.</h2>
@@ -413,6 +424,7 @@
     <a
       class="mobile-cta"
       href="#registro"
+      data-mobile-sticky
       data-track-cta
       data-open-registration
       data-location="mobile-sticky"
@@ -424,7 +436,6 @@
       id="registration-dialog"
       class="registration-modal"
       data-registration-modal
-      open
       aria-modal="true"
       aria-labelledby="registration-modal-title"
       aria-describedby="registration-modal-description"
@@ -445,6 +456,11 @@
             Completa tus datos para recibir la confirmación y el acceso a la sesión.
           </p>
         </div>
+        <ul class="modal-value-summary" data-modal-value-summary aria-label="Lo que trabajarás en la masterclass">
+          <li><strong>5 fuerzas</strong><span>que cambian el mercado</span></li>
+          <li><strong>7 pilares</strong><span>para responder desde la empresa</span></li>
+          <li><strong>1 prioridad</strong><span>para saber por dónde empezar</span></li>
+        </ul>
         <div class="registration-modal-form ghl-form-frame">
           <iframe
             src="https://app.stepupandco.com/widget/form/54sMiHUqUC3vF18mlK8P"
@@ -473,7 +489,7 @@
       </div>
     </dialog>
 
-    <script src="./script.js?v=2026-07-16.5"></script>
+    <script src="./script.js?v=2026-07-16.10"></script>
     <script src="https://app.stepupandco.com/js/form_embed.js"></script>
   </body>
 </html>

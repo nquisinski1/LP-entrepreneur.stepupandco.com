@@ -22,19 +22,19 @@ O host DNS planejado é `entrepreneur`. O destino CNAME ou A só será definido 
 
 ## Estado atual
 
-- Fase: publicação técnica inicial no GitHub autorizada por Nina em 14 de julho de 2026.
+- Fase: versão `2026-07-16.5` publicada; versão local `2026-07-16.10` aprovada para publicação.
 - Prompt mestre: preservado em `docs/inputs/`.
 - Briefing original: preservado em `docs/inputs/`.
 - Estudo de nicho: concluído em `docs/03-founder-niche-research.md` para validação.
 - Conteúdo da landing: concluído em `docs/04-founder-landing-content-for-approval.md` para aprovação de Nina.
 - Modelos e direção cromática: analisados em `docs/05-lp-model-and-color-analysis-founder.md` para aprovação de Nina.
 - HTML, CSS e estética: versão atual incluída no escopo autorizado para o primeiro push.
-- Vídeo no hero: vídeo oficial da campanha-base apresentado em formato grande `16:9`, centralizado e com largura útil equivalente aos `1060px` da primeira LP para manter equivalência visual no teste A/B; poster real de Harold, carregamento por clique e modo de privacidade aprimorada.
+- Vídeo no hero: o vídeo oficial da campanha aparece como poster fotográfico grande `16:9`, com Harold no palco e play central. O player em modo de privacidade aprimorada só carrega após o clique.
 - Formulário e CRM: formulário GHL `B012026` (`54sMiHUqUC3vF18mlK8P`) incorporado por solicitação de Nina, mas ainda sem teste ponta a ponta.
-- Pop-up de registro: o único iframe GHL abre imediatamente em um diálogo acessível e pode ser reaberto por todos os CTAs; permanece `IMPLEMENTED_UNVERIFIED` até o teste real no GHL.
-- Portão antes do GitHub: autorização explícita recebida em 14 de julho de 2026 para publicar a versão atual.
-- GitHub: publicado em `https://github.com/nquisinski1/LP-entrepreneur.stepupandco.com`, repositório público, branch de produção `main`.
-- Hostinger: nenhuma publicação realizada.
+- Pop-up de registro: os CTAs abrem o único iframe GHL em um diálogo acessível. O formulário não encobre a promessa nem o vídeo na abertura e permanece `IMPLEMENTED_UNVERIFIED` até o teste real no GHL.
+- Portão antes do GitHub: Nina autorizou a publicação da versão local `2026-07-16.10` em 16 de julho.
+- GitHub: versão `2026-07-16.5` publicada em `https://github.com/nquisinski1/LP-entrepreneur.stepupandco.com`, branch de produção `main`.
+- Hostinger: versão `2026-07-16.5` online em `https://entrepreneur.stepupandco.com/`.
 
 ## Estrutura
 
@@ -48,9 +48,10 @@ O host DNS planejado é `entrepreneur`. O destino CNAME ou A só será definido 
 - `docs/07-conversion-potential-analysis-paladar-materials.md`: comparação dos novos materiais e riscos de conversão.
 - `docs/08-copy-refinement-applied-for-approval.md`: copy refinada aplicada localmente e critérios para aprovação.
 - `docs/09-github-hostinger-handoff.md`: configuração do repositório e instruções seguras para a futura conexão da Hostinger.
+- `docs/10-conversion-process-paladar-v2-for-approval.md`: melhorias locais da segunda etapa e critérios de aprovação.
 - `docs/inputs/`: fontes originais preservadas.
-- `src/`: reservado para a implementação após aprovação.
-- `assets/`: reservado para cópias aprovadas de fotos e logos.
+- `src/`: fonte editável da implementação.
+- `assets/`: fotos e logos usados pela página.
 
 ## Portões de execução
 
