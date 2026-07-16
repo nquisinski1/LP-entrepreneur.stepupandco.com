@@ -256,39 +256,6 @@
     });
   }
 
-  function initializeHeroVideo() {
-    const trigger = document.querySelector("[data-hero-video-trigger]");
-    const stage = document.querySelector("[data-hero-video-stage]");
-    const message = document.querySelector("[data-hero-video-message]");
-    const youtubeId = config.video?.youtubeId || "";
-
-    if (!trigger || !stage) return;
-
-    if (!/^[a-zA-Z0-9_-]{11}$/.test(youtubeId)) {
-      trigger.disabled = true;
-      if (message) {
-        message.textContent = "El video no está disponible en este momento.";
-        message.hidden = false;
-      }
-      return;
-    }
-
-    trigger.addEventListener("click", () => {
-      const iframe = document.createElement("iframe");
-      iframe.src = `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1`;
-      iframe.title = "Invitación de Harold Mesa a la masterclass para empresarios fundadores";
-      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-      iframe.referrerPolicy = "strict-origin-when-cross-origin";
-      iframe.allowFullscreen = true;
-      stage.replaceChildren(iframe);
-      pushEvent("video_started", {
-        location: "hero",
-        audience: "founder",
-        provider: "youtube"
-      });
-    }, { once: true });
-  }
-
   function initializeCountdown() {
     const container = document.querySelector("[data-countdown]");
     const startsAt = config.session?.startsAt;
@@ -390,7 +357,6 @@
   initializeCtaTracking();
   initializeMobileStickyCta();
   initializeRegistrationModal();
-  initializeHeroVideo();
   initializeCountdown();
   initializeFormStatus();
   pushEvent("landing_viewed", { audience: "founder" });

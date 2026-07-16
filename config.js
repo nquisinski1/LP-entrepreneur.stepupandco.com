@@ -4,7 +4,7 @@ window.STEPUP_FOUNDER_LP_CONFIG = {
     pageId: "entrepreneur_masterclass_founder",
     audience: "founder",
     funnelStage: "p1_registration",
-    buildVersion: "2026-07-16.10"
+    buildVersion: "2026-07-16.11"
   },
   session: {
     startsAt: "2026-08-05T19:00:00-05:00",
@@ -14,10 +14,11 @@ window.STEPUP_FOUNDER_LP_CONFIG = {
     durationLabel: "120 minutos"
   },
   video: {
-    youtubeId: "Jw2DXKsDuGc",
-    source: "canonical_campaign_lp",
-    privacyEnhanced: true,
-    loadStrategy: "on_interaction",
+    provider: "vturb",
+    playerId: "6a593fde4b10ae1bcb0c20b9",
+    mediaId: "6a593e5f009a3364c95ceb77",
+    source: "santi_harold_embed_2026-07-16",
+    loadStrategy: "smartplayer_v4",
     presentation: "large_16_9"
   },
   form: {

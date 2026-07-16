@@ -22,19 +22,19 @@ O host DNS planejado é `entrepreneur`. O destino CNAME ou A só será definido 
 
 ## Estado atual
 
-- Fase: versão `2026-07-16.5` publicada; versão local `2026-07-16.10` aprovada para publicação.
+- Fase: versão `2026-07-16.11` com o player VTurb fornecido publicada no site oficial.
 - Prompt mestre: preservado em `docs/inputs/`.
 - Briefing original: preservado em `docs/inputs/`.
 - Estudo de nicho: concluído em `docs/03-founder-niche-research.md` para validação.
 - Conteúdo da landing: concluído em `docs/04-founder-landing-content-for-approval.md` para aprovação de Nina.
 - Modelos e direção cromática: analisados em `docs/05-lp-model-and-color-analysis-founder.md` para aprovação de Nina.
 - HTML, CSS e estética: versão atual incluída no escopo autorizado para o primeiro push.
-- Vídeo no hero: o vídeo oficial da campanha aparece como poster fotográfico grande `16:9`, com Harold no palco e play central. O player em modo de privacidade aprimorada só carrega após o clique.
+- Vídeo no hero: SmartPlayer VTurb `6a593fde4b10ae1bcb0c20b9`, fornecido por Santi Harold, incorporado em moldura grande e responsiva `16:9`.
 - Formulário e CRM: formulário GHL `B012026` (`54sMiHUqUC3vF18mlK8P`) incorporado por solicitação de Nina, mas ainda sem teste ponta a ponta.
 - Pop-up de registro: os CTAs abrem o único iframe GHL em um diálogo acessível. O formulário não encobre a promessa nem o vídeo na abertura e permanece `IMPLEMENTED_UNVERIFIED` até o teste real no GHL.
-- Portão antes do GitHub: Nina autorizou a publicação da versão local `2026-07-16.10` em 16 de julho.
-- GitHub: versão `2026-07-16.5` publicada em `https://github.com/nquisinski1/LP-entrepreneur.stepupandco.com`, branch de produção `main`.
-- Hostinger: versão `2026-07-16.5` online em `https://entrepreneur.stepupandco.com/`.
+- Portão antes do GitHub: Nina autorizou a substituição do vídeo e a publicação da versão `2026-07-16.11` em 16 de julho.
+- GitHub: versão `2026-07-16.11` publicada em `https://github.com/nquisinski1/LP-entrepreneur.stepupandco.com`, branch de produção `main`.
+- Hostinger: versão `2026-07-16.11` online em `https://entrepreneur.stepupandco.com/`.
 
 ## Estrutura
 

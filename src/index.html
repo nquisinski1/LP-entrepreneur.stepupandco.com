@@ -15,8 +15,30 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Libre+Caslon+Display&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=2026-07-16.10" />
-    <script src="./config.js?v=2026-07-16.10"></script>
+    <script>
+      !function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);
+    </script>
+    <link
+      rel="preload"
+      href="https://scripts.converteai.net/3d113d16-507e-499b-9da5-58e033768db8/players/6a593fde4b10ae1bcb0c20b9/v4/player.js"
+      as="script"
+    />
+    <link
+      rel="preload"
+      href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js"
+      as="script"
+    />
+    <link
+      rel="preload"
+      href="https://cdn.converteai.net/3d113d16-507e-499b-9da5-58e033768db8/6a593e5f009a3364c95ceb77/main.m3u8"
+      as="fetch"
+    />
+    <link rel="dns-prefetch" href="https://cdn.converteai.net" />
+    <link rel="dns-prefetch" href="https://scripts.converteai.net" />
+    <link rel="dns-prefetch" href="https://images.converteai.net" />
+    <link rel="dns-prefetch" href="https://license.vturb.com" />
+    <link rel="stylesheet" href="./styles.css?v=2026-07-16.11" />
+    <script src="./config.js?v=2026-07-16.11"></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -94,30 +116,25 @@
             <aside class="hero-video-card" aria-labelledby="hero-video-title">
               <p class="hero-video-kicker" id="hero-video-title">Una invitación de Harold Mesa</p>
               <div class="hero-video-stage" data-hero-video-stage>
-                <button
-                  class="hero-video"
-                  type="button"
-                  data-hero-video-trigger
-                  aria-label="Reproducir la invitación de Harold Mesa"
+                <vturb-smartplayer
+                  id="vid-6a593fde4b10ae1bcb0c20b9"
+                  style="display: block; margin: 0 auto; width: 100%"
                 >
-                  <img
-                    src="../assets/harold-on-stage.jpg"
-                    alt="Harold Mesa presentando en un escenario"
-                    width="2200"
-                    height="1467"
-                  />
-                  <span class="hero-video-shade" aria-hidden="true"></span>
-                  <span class="hero-video-play" aria-hidden="true"></span>
-                  <span class="hero-video-label">
-                    <strong>Mira la invitación de Harold Mesa</strong>
-                    <small>Por qué profesionalizar puede preservar tu criterio y tu identidad</small>
-                  </span>
-                </button>
+                  <div
+                    class="vturb-player-placeholder"
+                    style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black"
+                  ></div>
+                </vturb-smartplayer>
+                <script>
+                  var s = document.createElement("script");
+                  s.src = "https://scripts.converteai.net/3d113d16-507e-499b-9da5-58e033768db8/players/6a593fde4b10ae1bcb0c20b9/v4/player.js";
+                  s.async = true;
+                  document.head.appendChild(s);
+                </script>
               </div>
               <p class="hero-video-note">
-                El video se carga únicamente cuando decides reproducirlo.
+                Mira la invitación de Harold Mesa y activa el sonido dentro del reproductor.
               </p>
-              <p class="hero-video-message" data-hero-video-message role="status" hidden></p>
             </aside>
           </div>
 
@@ -489,7 +506,7 @@
       </div>
     </dialog>
 
-    <script src="./script.js?v=2026-07-16.10"></script>
+    <script src="./script.js?v=2026-07-16.11"></script>
     <script src="https://app.stepupandco.com/js/form_embed.js"></script>
   </body>
 </html>
