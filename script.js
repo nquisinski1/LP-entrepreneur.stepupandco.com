@@ -356,9 +356,7 @@
   forwardAttributionToForm(attribution);
   initializeCtaTracking();
   initializeMobileStickyCta();
-  initializeRegistrationModal();
   initializeCountdown();
-  initializeFormStatus();
   pushEvent("landing_viewed", { audience: "founder" });
   initializeConversionStageTracking();
 })();
